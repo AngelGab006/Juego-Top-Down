@@ -22,6 +22,23 @@ function get_input(){
 	};
 }
 
+// apuntado
 aim_dir = 0;
 anim_timer = 0;
 image_speed = 0;
+
+// disparo
+shoot_cd = 0;
+shoot_cd_max = 0.25 * room_speed;
+bullet_spd = 10;
+bullet_dmg = 1;
+
+// golpe
+hit_radius = 56;
+hit_time = ceil(0.2 * room_speed);
+hit_timer = 0;
+hit_cd = 0;
+hit_cd_max = 0.5 * room_speed;
+hit_damage = 3;
+swing_id = 0;
+

@@ -17,13 +17,10 @@ spd  = point_distance(0, 0, hspd, vspd);
 move_and_collide(hspd, 0, obj_wall);
 move_and_collide(0, vspd, obj_wall);
 
-if (hp_ <= 0) {
-    instance_destroy();
-}
-
 // Orientacion de apuntado
 aim_dir = point_direction(x,y,input.aim_x, input.aim_y);
 
+// animacion
 if (spd > 0){
 	anim_timer++;
 	image_index = 1 + ((anim_timer div 8) mod 2);
@@ -31,3 +28,44 @@ if (spd > 0){
 	anim_timer = 0;
 	image_index = 0;
 }
+
+// disparo
+if (shoot_cd > 0) shoot_cd--;
+if (input.shoot and shoot_cd <=0){
+	shoot_cd = shoot_cd_max;
+	var _b = instance_create_depth(x + lengthdir_x(28, aim_dir), y + lengthdir_y(28, aim_dir), depth, obj_projectile);
+	_b.speed = bullet_spd;
+	_b.direction = aim_dir;
+	_b.image_angle = aim_dir;
+	_b.damage = bullet_dmg;
+	_b.team = "player";
+	_b.owner = id;
+}
+
+// golpe
+if (hit_cd > 0) hit_cd--;
+if (input.hit and hit_cd <= 0){
+	hit_cd = hit_cd_max;
+	hit_timer = hit_time;
+	swing_id++;
+}
+
+if (hit_timer > 0){
+	hit_timer--;
+	with(obj_enemy){
+		if (last_swing != other.swing_id and distance_to_point(other.x, other.y) <= other.hit_radius){
+			last_swing = other.swing_id;
+			hp_ -= other.hit_damage;
+		}
+	}
+}
+
+// muerte
+if (hp_ <= 0) {
+    room_restart();
+}
+
+if (keyboard_check_pressed(ord("R"))){
+	room_restart();
+}
+

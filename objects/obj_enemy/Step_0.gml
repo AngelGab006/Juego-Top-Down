@@ -29,10 +29,12 @@ switch(state){
 		ai_xinput = 0
 		ai_yinput = 0
 		if(!alarm_get(0)){
-			var _bullet = instance_create_layer(x, y, "Instances", obj_projectile)
-			_bullet.speed = shooting_speed
-			_bullet.direction = dir_to_player
-			_bullet.image_angle = _bullet.direction
+			var _bullet = instance_create_depth(x,y, depth, obj_projectile);
+			_bullet.speed = shooting_speed;
+			_bullet.direction = dir_to_player;
+			_bullet.image_angle = _bullet.direction;
+			_bullet.team = "enemy";
+			_bullet.owner = id;
 			alarm_set(0, attack_time)
 		}
 		if(dist_to_player > follow_threshold){

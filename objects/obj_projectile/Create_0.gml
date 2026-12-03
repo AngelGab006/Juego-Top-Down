@@ -1,1 +1,3 @@
-damage = 1
+damage = 1;
+team = "player";
+owner = noone

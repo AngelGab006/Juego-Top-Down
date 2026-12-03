@@ -16,6 +16,7 @@ follow_threshold = 400
 attack_threshold = 100
 
 shooting_speed = 6
+last_swing = -1;
 
 attack_time = 1 * room_speed
 
