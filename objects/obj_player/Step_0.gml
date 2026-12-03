@@ -20,3 +20,14 @@ move_and_collide(0, vspd, obj_wall);
 if (hp_ <= 0) {
     instance_destroy();
 }
+
+// Orientacion de apuntado
+aim_dir = point_direction(x,y,input.aim_x, input.aim_y);
+
+if (spd > 0){
+	anim_timer++;
+	image_index = 1 + ((anim_timer div 8) mod 2);
+} else {
+	anim_timer = 0;
+	image_index = 0;
+}

@@ -47,6 +47,12 @@ cell_size = 64;
 last_known_x = x;
 last_known_y = y;
 arrive_dist = 2;
+last_known_dir = 0;
+has_dir = false;
+inertia_done = false;
+inertia_time = 2 * room_speed;
+inertia_dist = 256;
+inertia_timer = 0;
 
 // Devuelve [x, y] de una celda libre cercana (o undefined si no hay)
 function get_free_pos(_x, _y) {
@@ -108,4 +114,24 @@ function recalc_path(_gx, _gy) {
         }
         path_valid = true;
     }
+}
+
+function get_inertia_point(_x, _y, _dir, _max) {
+	var _w = mp_grid_get_cell_width_safe();
+	var _h = mp_grid_get_cell_height_safe();
+	var _best = undefined;
+
+	for (var _d = 16; _d <= _max; _d += 16) {
+        // miramos un poco más adelante (24 px) para no frenar pegado a la pared
+		var _lx = _x + lengthdir_x(_d + 24, _dir);
+		var _ly = _y + lengthdir_y(_d + 24, _dir);
+		var _cx = _lx div cell_size;
+		var _cy = _ly div cell_size;
+
+		if (_lx < 0 or _ly < 0 or _cx >= _w or _cy >= _h) break;
+		if (mp_grid_get_cell(global.grid, _cx, _cy) != 0) break;
+
+		_best = [_x + lengthdir_x(_d, _dir), _y + lengthdir_y(_d, _dir)];
+	}
+	return _best;
 }

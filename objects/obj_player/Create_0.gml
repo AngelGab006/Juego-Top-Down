@@ -21,3 +21,7 @@ function get_input(){
 		aim_y: mouse_y
 	};
 }
+
+aim_dir = 0;
+anim_timer = 0;
+image_speed = 0;

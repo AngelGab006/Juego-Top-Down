@@ -20,6 +20,7 @@ switch(state){
 		if(is_in_view and dist_to_player <= follow_threshold){
 			last_known_x = obj_player.x;
 			last_known_y = obj_player.y;
+			inertia_done = false;
 			state = "follow";	
 		}
 		break;
@@ -56,6 +57,11 @@ switch(state){
 		if (_sees_player){
 			last_known_x = obj_player.x;
 			last_known_y = obj_player.y;
+			
+			has_dir = (obj_player.spd > 0);
+			if (has_dir) last_known_dir = point_direction(0,0, obj_player.hspd, obj_player.vspd);
+			
+			inertia_done = false;
 		}
 	    var _tx, _ty;
 
@@ -104,7 +110,29 @@ switch(state){
 
 		// Salidas de estado
 		var _arrived = point_distance(x, y, last_known_x, last_known_y) <= arrive_dist;
-		if (_arrived and !_sees_player) state = "idle";   // llegué y no lo veo: me calmo
+		
+		if (inertia_done and !_sees_player){
+			inertia_timer--;
+			if (inertia_timer <= 0) state = "idle"
+		}
+		
+		if (_arrived and !_sees_player){
+			if (has_dir and !inertia_done){
+				 var _p = get_inertia_point(last_known_x, last_known_y, last_known_dir, inertia_dist);
+				 inertia_done = true;
+				 if (_p != undefined){
+					last_known_x = _p[0];
+					last_known_y = _p[1];
+					inertia_timer = inertia_time;
+					path_valid = false;
+					path_timer = 0;
+				 } else {
+					state = "idle";
+				 }
+			} else {
+				state = "idle";
+			}
+		}
 		if (is_in_view and dist_to_player <= attack_threshold) state = "attack";
 		break;	
 	
