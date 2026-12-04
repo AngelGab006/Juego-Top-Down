@@ -7,12 +7,14 @@ run_spd = 4
 input = {x:0, y:0, hit:false, shoot:false, defend:false, aim_x: 0, aim_y: 0}
 
 function get_input(){
-	var _x = keyboard_check(vk_right) - keyboard_check(vk_left);
-	var _y = keyboard_check(vk_down) - keyboard_check(vk_up);
+	var _right = keyboard_check(vk_right) or keyboard_check(ord("D"));
+	var _left = keyboard_check(vk_left)  or keyboard_check(ord("A"));
+	var _down = keyboard_check(vk_down)  or keyboard_check(ord("S"));
+	var _up = keyboard_check(vk_up)    or keyboard_check(ord("W"));
 	
 	return {
-		x: _x,
-		y: _y,
+		x: _right - _left,
+		y: _down - _up,
 		hit: keyboard_check_pressed(vk_space),
 		shoot: mouse_check_button(mb_left),
 		defend: keyboard_check(vk_shift),
