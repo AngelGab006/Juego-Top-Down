@@ -63,7 +63,7 @@ shield_break_delay = 1.5 * room_speed;
 
 function take_damage(_amount, _pierce = false) {
 	if (!_pierce) {
-		if (blink_timer > 0) return false;   // invulnerable
+		if (blink_timer > 0) return false;
 
 		if (defending) {
 			shield -= _amount * shield_block_cost;

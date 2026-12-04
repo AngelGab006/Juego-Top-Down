@@ -1,6 +1,13 @@
 // se dibuja el sprite para que pueda rotar
 draw_sprite_ext(sprite_index, image_index, x, y, 1, 1, aim_dir, c_white, 1);
 
+if (defending){
+	draw_set_alpha(0.3);
+	draw_circle_color(x, y, 36, c_aqua, c_aqua, false);
+	draw_set_alpha(1);
+	draw_circle_color(x, y, 36, c_aqua, c_aqua, true);
+}
+
 if (DEBUG) {
     if (path_exists(path)) draw_path(path, x, y, true);
     draw_circle(x, y, follow_threshold, true);

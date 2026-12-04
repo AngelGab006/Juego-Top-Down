@@ -28,6 +28,23 @@ anim_timer = 0;
 image_speed = 0;
 last_swing = -1;
 
+// Escudo
+defending = false;
+shield = 100;
+shield_max = 100;
+shield_broken = false;
+shield_drain = 0.4;
+shield_block_cost = 15;
+shield_regen = 0.5;
+shield_delay = 0;
+shield_delay_max = 0.5 * room_speed;
+shield_break_delay = 1.5 * room_speed;
+
+// Buscar poción
+low_hp_ratio = 0.4;
+potion_id = noone;
+heal_block = 0;
+
 // pathfinding
 path = path_add();
 path_idx = 0;
@@ -55,7 +72,7 @@ function get_input(){
 		y: ai_yinput,
 		hit: false,
 		shoot: false,
-		defend: false,
+		defend: defending,
 		aim_x: _has_p ? obj_player.x : x,
 		aim_y: _has_p ? obj_player.y : y
 	};	
@@ -247,13 +264,134 @@ function melee_hit() {
 function shoot_at_player() {
     if (!alarm_get(0)) {
         var _b = instance_create_depth(x + lengthdir_x(28, dir_to_player), y + lengthdir_y(28, dir_to_player), depth, obj_projectile);
-        _b.speed       = shooting_speed;
-        _b.direction   = dir_to_player;
+        _b.speed = shooting_speed;
+        _b.direction = dir_to_player;
         _b.image_angle = dir_to_player;
-        _b.team        = "enemy";
-        _b.owner       = id;
+        _b.team = "enemy";
+        _b.owner = id;
         alarm_set(0, attack_time);
     }
+}
+
+// Entrada de daño
+function take_damage(_amount, _pierce = false) {
+    if (!_pierce and defending) {
+        shield -= _amount * shield_block_cost;
+        shield_delay = shield_delay_max;
+        if (shield <= 0) {
+            shield = 0;
+            shield_broken = true;
+            shield_delay = shield_break_delay;
+        }
+        return false;
+    }
+    hp_ -= _amount;
+    return true;
+}
+
+// defender
+function is_shield() {
+    if (defending and (shield_broken or shield <= 0)) defending = false;
+
+    if (defending) {
+        shield -= shield_drain;
+        shield_delay = shield_delay_max;
+    } else if (shield_delay > 0) {
+        shield_delay--;
+    } else {
+        shield = min(shield_max, shield + shield_regen);
+    }
+
+    if (shield <= 0) {
+        shield = 0;
+        defending = false;
+        if (!shield_broken) shield_delay = shield_break_delay;
+        shield_broken = true;
+    }
+    if (shield_broken and shield >= shield_max * 0.5) shield_broken = false;
+}
+
+// guardar posicion del jugador
+function remember_player() {
+	last_known_x = obj_player.x;
+	last_known_y = obj_player.y;
+	has_dir = (obj_player.spd > 0);
+	if (has_dir) last_known_dir = point_direction(0, 0, obj_player.hspd, obj_player.vspd);
+	inertia_done = false;
+}
+
+// Va hacia un punto 
+function go_to(_gx, _gy) {
+    var _tx = x;
+    var _ty = y;
+    var _fail = false;
+    var _clear = has_line_of_sight(_gx, _gy) and !collision_line(x, y, _gx, _gy, obj_spike, false, true);
+
+    if (_clear) {
+        path_valid = false;
+        path_timer = 0;
+        _tx = _gx;
+        _ty = _gy;
+    } else {
+        path_timer--;
+        if (path_timer <= 0 or !path_valid) {
+            path_timer = 20;
+            recalc_path(_gx, _gy);
+        }
+
+        if (path_valid) {
+            _tx = path_get_point_x(path, path_idx);
+            _ty = path_get_point_y(path, path_idx);
+
+            if (point_distance(x, y, _tx, _ty) <= run_spd + 2) {
+                if (path_idx < path_get_number(path) - 1) {
+                    path_idx++;
+                    _tx = path_get_point_x(path, path_idx);
+                    _ty = path_get_point_y(path, path_idx);
+                }
+            }
+        } else {
+            _fail = true;
+        }
+    }
+
+    if (point_distance(x, y, _tx, _ty) > 1) {
+        var _dir = point_direction(x, y, _tx, _ty);
+        ai_xinput = lengthdir_x(1, _dir);
+        ai_yinput = lengthdir_y(1, _dir);
+    } else {
+        stop_moving();
+    }
+    return _fail;
+}
+
+// Buscar pocion
+function try_heal() {
+    if (heal_block > 0) heal_block--;
+    if (state == "heal" or heal_block > 0) return false;
+    if (hp_ > hp_max * low_hp_ratio or !instance_exists(obj_potion)) return false;
+
+    potion_id  = instance_nearest(x, y, obj_potion);
+    path_valid = false;
+    path_timer = 0;
+    state = "heal";
+    return true;
+}
+
+// curarse
+function do_heal() {
+    if (!instance_exists(potion_id) or hp_ > hp_max * 0.6) {
+        potion_id = noone;
+        stop_moving();
+        return true;
+    }
+    if (go_to(potion_id.x, potion_id.y)) {
+        potion_id  = noone;
+        heal_block = 3 * room_speed;
+        stop_moving();
+        return true;
+    }
+    return false;
 }
 
 // Cerebro

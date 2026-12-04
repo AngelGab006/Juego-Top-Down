@@ -82,7 +82,7 @@ if (hit_timer > 0){
 	with(obj_enemy){
 		if (last_swing != other.swing_id and distance_to_point(other.x, other.y) <= other.hit_radius){
 			last_swing = other.swing_id;
-			hp_ -= other.hit_damage;
+			take_damage(other.hit_damage);
 		}
 	}
 }
@@ -98,4 +98,5 @@ if (hp_ <= 0) {
 if (keyboard_check_pressed(ord("R"))){
 	room_restart();
 }
+
 
