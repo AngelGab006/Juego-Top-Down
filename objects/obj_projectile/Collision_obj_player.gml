@@ -1,3 +1,3 @@
 if (team != "enemy") exit;
-other.hp_ -= damage;
+other.take_damage(damage);
 instance_destroy();

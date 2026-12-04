@@ -17,4 +17,6 @@ function build_grid(){
 	if (global.grid != -1) mp_grid_destroy(global.grid);
 	global.grid = mp_grid_create(0,0, room_width div CELL, room_height div CELL, CELL, CELL);
 	mp_grid_add_instances(global.grid, obj_wall, false);
+	mp_grid_add_instances(global.grid, obj_spike, false);
+	
 }

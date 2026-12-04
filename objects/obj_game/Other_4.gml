@@ -4,4 +4,4 @@ view_camera[0] = cam;
 view_wport[0] = VIEW_W;
 view_hport[0] = VIEW_H;
 camera_set_view_size(cam, VIEW_W, VIEW_H);
-if (instance_exists(obj_wall)) build_grid();
+if (instance_exists(obj_wall) or instance_exists(obj_spike)) build_grid();

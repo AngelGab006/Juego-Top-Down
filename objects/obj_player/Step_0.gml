@@ -1,13 +1,40 @@
 input = get_input();
 
-var moveX = input.x;
-var moveY = input.y;
+// defensa
+defending = (input.defend and !shield_broken and shield > 0);
+
+if (defending){
+	shield -= shield_drain;
+	shield_delay = shield_delay_max;
+} else if (shield_delay > 0) {
+	shield_delay--;
+} else {
+	shield = min(shield_max, shield + shield_regen);
+}
+
+if (shield <= 0){
+	shield = 0;
+	defending = false;
+	if (!shield_broken) shield_delay = shield_break_delay;
+	shield_broken = true;
+}
+if (shield_broken and shield >= shield_max *0.5) shield_broken = false;
+
+// movimiento
+
+var moveX = defending ? 0 : input.x;
+var moveY = defending ? 0 : input.y;
 
 // Normalizar
 var _len = point_distance(0, 0, moveX, moveY);
 if (_len > 0) {
     moveX /= _len;
     moveY /= _len;
+}
+
+if (_len > 0){
+	moveX /= _len;
+	moveY /= _len;
 }
 
 hspd = moveX * run_spd;
@@ -31,7 +58,7 @@ if (spd > 0){
 
 // disparo
 if (shoot_cd > 0) shoot_cd--;
-if (input.shoot and shoot_cd <=0){
+if (!defending and input.shoot and shoot_cd <=0){
 	shoot_cd = shoot_cd_max;
 	var _b = instance_create_depth(x + lengthdir_x(28, aim_dir), y + lengthdir_y(28, aim_dir), depth, obj_projectile);
 	_b.speed = bullet_spd;
@@ -44,7 +71,7 @@ if (input.shoot and shoot_cd <=0){
 
 // golpe
 if (hit_cd > 0) hit_cd--;
-if (input.hit and hit_cd <= 0){
+if (!defending and input.hit and hit_cd <= 0){
 	hit_cd = hit_cd_max;
 	hit_timer = hit_time;
 	swing_id++;
@@ -59,6 +86,9 @@ if (hit_timer > 0){
 		}
 	}
 }
+
+// Parpadeo
+if (blink_timer > 0) blink_timer--;
 
 // muerte
 if (hp_ <= 0) {

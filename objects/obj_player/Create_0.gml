@@ -2,7 +2,6 @@ hspd = 0
 vspd = 0
 spd = 0 
 
-hp_ = 10
 run_spd = 4
 
 input = {x:0, y:0, hit:false, shoot:false, defend:false, aim_x: 0, aim_y: 0}
@@ -42,3 +41,45 @@ hit_cd_max = 0.5 * room_speed;
 hit_damage = 3;
 swing_id = 0;
 
+// vida
+hp_ = 10
+hp_max = 10;
+blink_time = 0.6 * room_speed;
+blink_timer = 0;
+
+// Escudo
+shield = 100;
+shield_max = 100;
+defending = false;
+shield_broken = false;
+shield_drain = 0.4;
+shield_block_cost = 15;
+shield_regen = 0.5;
+shield_delay = 0;
+shield_delay_max = 0.5 * room_speed;
+shield_break_delay = 1.5 * room_speed;
+
+function take_damage(_amount, _pierce = false) {
+	if (!_pierce) {
+		if (blink_timer > 0) return false;   // invulnerable
+
+		if (defending) {
+			shield -= _amount * shield_block_cost;
+			shield_delay = shield_delay_max;
+		if (shield <= 0) {
+				shield = 0;
+				shield_broken = true;
+				shield_delay = shield_break_delay;
+            }
+			return false;
+        }
+    }
+
+	hp_ -= _amount;
+	blink_timer = blink_time;
+
+	var _snd = asset_get_index("snd_recibe_hit");
+	if (_snd != -1) audio_play_sound(_snd, 1, false);
+
+	return true;
+}

@@ -46,7 +46,7 @@ switch(state){
 		ai_xinput = 0
 		ai_yinput = 0
 		if(!alarm_get(0)){
-			obj_player.hp_ -= 1
+			obj_player.take_damage(1)
 			alarm_set(0, attack_time)
 		}
 		if(dist_to_player > attack_threshold){

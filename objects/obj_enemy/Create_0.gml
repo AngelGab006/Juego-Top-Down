@@ -6,6 +6,7 @@ vspd = 0
 spd = 0 
 
 hp_ = 10
+hp_max = 10
 
 
 dist_to_player = room_width
