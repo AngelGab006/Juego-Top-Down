@@ -6,7 +6,17 @@ if(instance_number(obj_game) > 1){
 
 persistent = true;
 global.grid = -1;
-room = rm_menu;
+global.game_state = "menu";
+global.mode = "humano";
+global.current_level = 1;
+global.enemy_total = 0;
+global.level_rooms = [rm_nivel_1, rm_nivel_2, rm_nivel_3];
+global.end_timer = 0;
+end_sel = 0;
+end_prev = 0;
+end_delay = 0;
+end_mx = -1;
+end_my = -1;
 
 cam = camera_create_view(0,0,VIEW_W,VIEW_H);
 surface_resize(application_surface,VIEW_W,VIEW_H);
@@ -18,5 +28,4 @@ function build_grid(){
 	global.grid = mp_grid_create(0,0, room_width div CELL, room_height div CELL, CELL, CELL);
 	mp_grid_add_instances(global.grid, obj_wall, false);
 	mp_grid_add_instances(global.grid, obj_spike, false);
-	
 }

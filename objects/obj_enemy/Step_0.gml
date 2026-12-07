@@ -1,3 +1,4 @@
+if (global.game_state != "playing") exit;
 // Sensores
 if (instance_exists(obj_player)) {
     dist_to_player = point_distance(obj_player.x, obj_player.y, x, y);

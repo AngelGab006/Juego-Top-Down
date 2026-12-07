@@ -1,7 +1,7 @@
 hspd = 0
 vspd = 0
 spd = 0 
-
+input_lock = 0;
 run_spd = 4
 
 input = {x:0, y:0, hit:false, shoot:false, defend:false, aim_x: 0, aim_y: 0}
@@ -30,23 +30,23 @@ image_speed = 0;
 
 // disparo
 shoot_cd = 0;
-shoot_cd_max = 0.25 * room_speed;
+shoot_cd_max = 0.25 * game_get_speed(gamespeed_fps);
 bullet_spd = 10;
 bullet_dmg = 1;
 
 // golpe
 hit_radius = 56;
-hit_time = ceil(0.2 * room_speed);
+hit_time = ceil(0.2 * game_get_speed(gamespeed_fps));
 hit_timer = 0;
 hit_cd = 0;
-hit_cd_max = 0.5 * room_speed;
+hit_cd_max = 0.5 * game_get_speed(gamespeed_fps);
 hit_damage = 3;
 swing_id = 0;
 
 // vida
 hp_ = 10
 hp_max = 10;
-blink_time = 0.6 * room_speed;
+blink_time = 0.6 * game_get_speed(gamespeed_fps);
 blink_timer = 0;
 
 // Escudo
@@ -58,8 +58,8 @@ shield_drain = 0.4;
 shield_block_cost = 15;
 shield_regen = 0.5;
 shield_delay = 0;
-shield_delay_max = 0.5 * room_speed;
-shield_break_delay = 1.5 * room_speed;
+shield_delay_max = 0.5 * game_get_speed(gamespeed_fps);
+shield_break_delay = 1.5 * game_get_speed(gamespeed_fps);
 
 function take_damage(_amount, _pierce = false) {
 	if (!_pierce) {

@@ -3,7 +3,7 @@ tipo = "B";
 
 hp_max = 8
 hp_    = hp_max
-attack_time    = 1.2 * room_speed
+attack_time    = 1.2 * game_get_speed(gamespeed_fps);
 defend_distance = 130;
 
 think = function() {

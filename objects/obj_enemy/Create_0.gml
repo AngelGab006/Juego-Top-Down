@@ -2,7 +2,7 @@
 
 hspd = 0;
 vspd = 0;
-spd = 0;
+spd = 0
 
 hp_max = 10;
 hp_ = hp_max;
@@ -15,7 +15,7 @@ is_in_view = false;
 follow_threshold = 400;
 attack_threshold = 100;
 shooting_speed = 6;
-attack_time = 1 * room_speed;
+attack_time = 1 * game_get_speed(gamespeed_fps);
 
 state = "idle";
 
@@ -37,8 +37,8 @@ shield_drain = 0.4;
 shield_block_cost = 15;
 shield_regen = 0.5;
 shield_delay = 0;
-shield_delay_max = 0.5 * room_speed;
-shield_break_delay = 1.5 * room_speed;
+shield_delay_max = 0.5 * game_get_speed(gamespeed_fps);
+shield_break_delay = 1.5 * game_get_speed(gamespeed_fps);
 
 // Buscar poción
 low_hp_ratio = 0.4;
@@ -58,7 +58,7 @@ arrive_dist = 8;
 last_known_dir = 0;
 has_dir = false;
 inertia_done = false;
-inertia_time = 2 * room_speed;
+inertia_time = 2 * game_get_speed(gamespeed_fps);
 inertia_dist = 256;
 inertia_timer = 0;
 
@@ -387,7 +387,7 @@ function do_heal() {
     }
     if (go_to(potion_id.x, potion_id.y)) {
         potion_id  = noone;
-        heal_block = 3 * room_speed;
+        heal_block = 3 * game_get_speed(gamespeed_fps);
         stop_moving();
         return true;
     }

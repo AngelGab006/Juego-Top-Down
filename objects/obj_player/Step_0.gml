@@ -1,4 +1,11 @@
+if (global.game_state != "playing") exit;
 input = get_input();
+
+if (input_lock > 0) {
+    input_lock--;
+    input.shoot = false;
+    input.hit   = false;
+}
 
 // defensa
 defending = (input.defend and !shield_broken and shield > 0);
@@ -30,11 +37,6 @@ var _len = point_distance(0, 0, moveX, moveY);
 if (_len > 0) {
     moveX /= _len;
     moveY /= _len;
-}
-
-if (_len > 0){
-	moveX /= _len;
-	moveY /= _len;
 }
 
 hspd = moveX * run_spd;
@@ -92,7 +94,7 @@ if (blink_timer > 0) blink_timer--;
 
 // muerte
 if (hp_ <= 0) {
-    room_restart();
+    instance_destroy();
 }
 
 if (keyboard_check_pressed(ord("R"))){
