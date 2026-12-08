@@ -31,6 +31,36 @@ function scr_menu(_a){
 		case "level_3":
 			start_level(3);
 			break;
+		case "level_AI_1":
+			start_level(4);
+			break;
+		case "level_AI_2":
+			start_level(5);
+			break;
+		case "level_AI_3":
+			start_level(6);
+			break;
+		case "level_AI_4":
+			start_level(7);
+			break;
+		case "level_AI_5":
+			start_level(8);
+			break;
+		case "level_AI_6":
+			start_level(9);
+			break;
+		case "level_AI_7":
+			start_level(10);
+			break;
+		case "level_AI_8":
+			start_level(11);
+			break;
+		case "level_AI_9":
+			start_level(12);
+			break;
+		case "level_AI_10":
+			start_level(13);
+			break;
 	}
 }
 function game_pause() {

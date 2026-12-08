@@ -1,5 +1,5 @@
 function room_is_level(){
-	return room == rm_nivel_1 or room == rm_nivel_2 or room == rm_nivel_3;
+	return array_contains(global.level_rooms, room)
 }
 
 function draw_bar(_x, _y, _w, _h, _ratio, _col, _back) {
